@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KŌCAST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Italiana&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="topnav">
+  <div class="nav-in">
+    <div class="nav-left">
+      <button class="hb" id="hmenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#try">Try On</a>
+        <a href="#collection">Collection</a>
+        <a href="#tale">Story</a>
+      </nav>
+    </div>
+    <a href="#story" class="brand-link" aria-label="KŌCAST Top">kōcast</a>
+    <div class="nav-right">
+      <button class="hb" id="hsearch" aria-label="Search pendants">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span class="hb-label">Search</span>
+      </button>
+      <button class="hb" id="horders" aria-label="Your orders">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM8 6V4h8v2M8 11h8M8 15h5"/></svg>
+        <span class="hb-label">Orders</span>
+      </button>
+      <button class="hb" id="hbag" aria-label="Your bag">
+        <svg viewBox="0 0 24 24"><path d="M4 8h16v13H4zM8 10V6a4 4 0 0 1 8 0v4"/></svg>
+        <span class="hb-label">Bag</span>
+        <sup class="count"></sup>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Logo-to-Necklace Animation at the Start -->
+  <section id="story">
+    <div id="stage">
+<svg id="s" role="img" aria-label="The Kōcast logo unwinds into a necklace">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="1300" x2="0" y2="1760"><stop offset="0" stop-color="#5a4719"/><stop offset="1" stop-color="#17161a"/></linearGradient></defs>
+<image id="mark" href="images/mark.png" x="230" y="385" width="270" height="340"/>
+<image id="word" href="images/word.png" x="115" y="750" width="510" height="150"/>
+<g id="wire" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"><path id="a" stroke="url(#g)" stroke-width="7"/><path id="b" stroke="#d9c48a" stroke-width="1.5" opacity=".45"/></g>
+<image id="seed" href="images/seed.png" x="-43" y="-60" width="86" height="120"/>
+<image id="n1" href="images/pendant-thorn.jpg" x="0" y="1600" width="720" height="960" opacity="0"/>
+<image id="n2" href="images/pendant-oval.jpg" x="0" y="1600" width="720" height="960" opacity="0"/>
+</svg>
+      <canvas id="w" role="img" aria-label="The necklace worn"></canvas>
+      <div id="ui">
+        <button id="k0" aria-pressed="true">Thorn Frame</button>
+        <button id="k1" aria-pressed="false">Oval</button>
+        <button id="wear">See it worn</button>
+        <button id="story-buy">Buy · ₹399</button>
+      </div>
+      <a href="#try" id="skip-story">Shop pendants ↓</a>
+      <div class="t" id="hint">Scroll to unwind</div>
+      <div class="t" id="c1"><h2>The Thorn Frame</h2><p>A plum stone held in antique bronze branches</p><p><i>Swipe right to wear it</i></p></div>
+      <div class="t" id="c2"><h2>The Oval</h2><p>A plum stone in a quiet bronze setting</p><p><i>Swipe right to wear it</i></p></div>
+    </div>
+  </section>
+
+  <!-- 2. Scrolling Try-On Section (Fits in 1 Screen Frame) -->
+  <section id="try">
+    <div class="wrap try-shell">
+      <div class="try-head">
+        <div>
+          <h2>Try On</h2>
+          <p>Tap any pendant to wear it.</p>
+        </div>
+        <div class="try-arrows">
+          <button id="go">Replay →</button>
+          <button class="icon-circle" id="try-prev" aria-label="Previous pendant">‹</button>
+          <button class="icon-circle" id="try-next" aria-label="Next pendant">›</button>
+        </div>
+      </div>
+
+      <div id="row">
+        <div id="arch"><img src="images/neckline.jpg" alt="Neckline wearing the selected necklace"></div>
+        <div id="orbit" role="list" aria-label="Pendants selector"></div>
+        <svg id="fly" aria-hidden="true"></svg>
+      </div>
+
+      <div class="try-bar">
+        <div class="try-meta">
+          <h3 id="try-name">Classic oval pendant</h3>
+          <p id="try-sub">₹399 · Antique bronze · Adjustable black cord</p>
+        </div>
+        <div class="try-btns">
+          <button class="btn-secondary" id="try-add">Add to bag</button>
+          <button class="btn-primary" id="buy">Buy now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Six Editions (Fits in 1 Screen Frame on Desktop) -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="col-head">
+        <div>
+          <h2>Six Editions</h2>
+          <p>₹399 each · Black cord with lobster clasp &amp; extender</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter pendants">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All (6)</button>
+          <button class="filter-btn" data-filter="ornate" aria-pressed="false">Ornate (3)</button>
+          <button class="filter-btn" data-filter="oval" aria-pressed="false">Oval (3)</button>
+        </div>
+      </div>
+      <div class="prod-grid" id="prod-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Story & Craft (Fits in 1 Screen Frame) -->
+  <section id="tale">
+    <div class="wrap tale-grid">
+      <div class="craft-frame">
+        <div class="craft-view" id="craft-view" data-focus="full">
+          <img id="craft-img" src="" alt="Ornate thorn pendant closeup">
+        </div>
+        <div class="craft-tabs" role="group" aria-label="Inspect necklace details">
+          <button data-focus="full" aria-pressed="true">Full</button>
+          <button data-focus="setting" aria-pressed="false">Setting</button>
+          <button data-focus="clasp" aria-pressed="false">Clasp</button>
+        </div>
+      </div>
+      <div class="tale-copy">
+        <h2>Small stone.<br>Long arguments.</h2>
+        <p>We can debate a shade of red for far longer than any sensible person should.</p>
+        <p>The cord, the frame, the way a pendant sits just below the collarbone: we fuss over it, so you only have to put it on.</p>
+        <div class="facts">
+          <div class="fact"><b>Materials</b>Glossy cabochon stones in antique-bronze bezels on a smooth black cord.</div>
+          <div class="fact"><b>Fit &amp; Care</b>Adjustable extender clasp. Wipe dry after wear; avoid water and perfume.</div>
+          <div class="fact"><b>Orders</b>Checkout generates an order ID; confirm shipping via @kocast.in.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 5. Compact Footer -->
+<footer id="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="images/word.png" alt="KŌCAST">
+        <p class="tag">Cast once, worn daily.</p>
+        <a class="ig" href="https://instagram.com/kocast.in" target="_blank" rel="noopener" aria-label="KŌCAST on Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>
+        </a>
+      </div>
+      <div>
+        <h3>SHOP</h3>
+        <button id="gotry">Try on pendants</button>
+        <button id="gocol">Six editions</button>
+        <button id="gobuy">Buy now</button>
+        <button id="gobag">Your bag</button>
+      </div>
+      <div>
+        <h3>HELP</h3>
+        <button data-p="track">Track your order</button>
+        <button data-p="orders">Your orders</button>
+        <button data-p="ship">Shipping</button>
+        <button data-p="returns">Returns &amp; refunds</button>
+        <button data-p="contact">Contact us</button>
+      </div>
+      <div>
+        <h3>LEGAL</h3>
+        <button data-p="privacy">Privacy policy</button>
+        <button data-p="terms">Terms of service</button>
+        <button id="totop">Back to top ↑</button>
+      </div>
+    </div>
+    <div class="end">
+      <span>© 2027 KŌCAST</span>
+      <span>Prices in INR · @kocast.in</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Product Detail Modal -->
+<div id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pdname">
+  <div class="w">
+    <div id="pdhead"><b>kōcast</b><button id="pdx" aria-label="Close">✕</button></div>
+    <div class="pd-body">
+      <div class="pd-gallery">
+        <div id="pdpics"><div><img id="pdimg" alt=""></div><div class="zoom"><img id="pdzoom" alt=""></div></div>
+        <div id="pddots">
+          <button type="button" class="on" data-slide="0">Full view</button>
+          <button type="button" data-slide="1">Setting zoom</button>
+        </div>
+      </div>
+      <div id="pdinfo">
+        <small id="pdedition">Pendant necklace</small>
+        <h2 id="pdname"></h2>
+        <p id="pdprice">₹399</p>
+        <p id="pddesc"></p>
+        <div class="pd-specs">Antique bronze-tone bezel · Glossy cabochon stone · Black cord with lobster clasp &amp; extender</div>
+        <div id="pdacts">
+          <div id="pdqty">
+            <button id="pdless" aria-label="Decrease quantity">−</button>
+            <span id="pdnum">1</span>
+            <button id="pdmore" aria-label="Increase quantity">+</button>
+          </div>
+          <button id="pdadd">Add to bag</button>
+          <button id="pdbuy">Buy now</button>
+        </div>
+        <button id="pdtry">Try on neckline →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search / Menu Drawer -->
+<div id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="drawer">
+    <div class="ph0"><h2 id="ptitle"></h2><button class="close-x" id="px" aria-label="Close">✕</button></div>
+    <div id="pbody"></div>
+  </div>
+</div>
+
+<!-- Cart & Checkout Drawer -->
+<div id="cart-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <div class="drawer">
+    <div class="ph0"><h2 id="ctitle">Your bag</h2><button class="close-x" id="cx" aria-label="Close">✕</button></div>
+    <div id="cbody"></div>
+  </div>
+</div>
+
+<!-- Info / Orders Sheet -->
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div class="w"><button id="shx" aria-label="Close">✕</button><h2 id="sh"></h2><div id="sb"></div></div>
+</div>
+
+<!-- Toast -->
+<div id="toast" hidden role="status" aria-live="polite">
+  <span id="toast-msg"></span>
+  <button id="toast-act" hidden>View bag</button>
+</div>
+
+<!-- Logo-to-Necklace Animation Script -->
+<script src="js/story.js"></script>
+
+<!-- Storefront, Try-On, Cart & Checkout Script -->
+<script src="js/app.js"></script>
+</body>
+</html>
